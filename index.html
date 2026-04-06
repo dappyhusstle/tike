@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TicketBuzz - Concert Ticket Savings</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: #0a0e1a;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === HEADER BAR === */
+  .header {
+    background: #024ddf;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .header img {
+    height: 22px;
+  }
+  .header-text {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  /* === HERO === */
+  .hero {
+    background: linear-gradient(180deg, #024ddf 0%, #0a0e1a 100%);
+    text-align: center;
+    padding: 30px 20px 40px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    color: #7dd3fc;
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .hero h1 span {
+    color: #7dd3fc;
+  }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  /* === AMOUNT DISPLAY === */
+  .amount-box {
+    margin: 24px auto 0;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 20px;
+    max-width: 320px;
+  }
+  .amount-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px;
+  }
+  .amount-value {
+    font-size: 48px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+  .amount-sub {
+    font-size: 14px;
+    color: #7dd3fc;
+    margin-top: 6px;
+  }
+
+  /* === STEPS === */
+  .steps-section {
+    padding: 36px 20px;
+  }
+  .steps-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+    color: #fff;
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: #024ddf;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .step-content h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    color: #fff;
+  }
+  .step-content p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.45;
+  }
+
+  /* === CTA BUTTON === */
+  .cta-wrap {
+    padding: 10px 20px 36px;
+    text-align: center;
+  }
+  .cta-btn {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    background: #024ddf;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background 0.2s;
+    text-align: center;
+  }
+  .cta-btn:hover {
+    background: #0241bf;
+  }
+  .cta-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 10px;
+  }
+
+  /* === SOCIAL PROOF === */
+  .proof {
+    text-align: center;
+    padding: 0 20px 30px;
+  }
+  .proof-row {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .proof-row span {
+    font-size: 20px;
+  }
+  .proof p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+  .proof strong {
+    color: #7dd3fc;
+  }
+
+  /* === TIMER === */
+  .timer-bar {
+    background: rgba(255,255,255,0.05);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 14px 20px;
+    text-align: center;
+  }
+  .timer-bar p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+  }
+  .timer-bar span {
+    color: #f87171;
+    font-weight: 700;
+  }
+
+  /* === FAQ === */
+  .faq-section {
+    padding: 36px 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .faq-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .faq-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .faq-q {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-q::after {
+    content: '+';
+    font-size: 20px;
+    color: rgba(255,255,255,0.4);
+    transition: transform 0.2s;
+  }
+  .faq-item.open .faq-q::after {
+    content: '−';
+  }
+  .faq-a {
+    display: none;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.55;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .faq-item.open .faq-a {
+    display: block;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.25);
+    line-height: 1.6;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* === DESKTOP CAP === */
+  @media (min-width: 600px) {
+    body {
+      display: flex;
+      justify-content: center;
+      background: #060810;
+    }
+    .wrapper {
+      max-width: 430px;
+      width: 100%;
+      background: #0a0e1a;
+      min-height: 100vh;
+      box-shadow: 0 0 60px rgba(2,77,223,0.1);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <rect width="24" height="24" rx="4" fill="#fff"/>
+      <path d="M6 8h2v8H6zm4-2h2v12h-2zm4 4h2v4h-2zm4-1h2v6h-2z" fill="#024ddf"/>
+    </svg>
+    <span class="header-text">Ticketmaster Rewards</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">Limited Time Offer</div>
+    <h1>Get Up To <span>$1,000</span> Towards Concert Tickets</h1>
+    <p>Claim your Ticketmaster shopping reward and save on your next concert or event.</p>
+
+    <div class="amount-box">
+      <div class="amount-label">Your Reward Amount</div>
+      <div class="amount-value">$1,000</div>
+      <div class="amount-sub">Towards Concerts & Events</div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="steps-section">
+    <div class="steps-title">How To Claim Your Reward</div>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Tap "Claim Now" Below</h3>
+        <p>Start your registration to activate the reward.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Enter Your Basic Info</h3>
+        <p>Just your name and email to verify eligibility.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Complete 3-5 Quick Deals</h3>
+        <p>Finish a few sponsored offers to unlock your reward.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Enjoy Your Tickets</h3>
+        <p>Use your reward towards any concert or event on Ticketmaster.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <a href="https://trksy.org/aff_c?offer_id=3329&aff_id=23543&source=tike" class="cta-btn">Claim My Reward Now</a>
+    <p class="cta-sub">Free to start · Takes less than 5 minutes</p>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="proof">
+    <div class="proof-row">
+      <span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span>
+    </div>
+    <p><strong>2,400+</strong> people claimed this month</p>
+  </div>
+
+  <!-- TIMER -->
+  <div class="timer-bar">
+    <p>Offer expires in <span id="timer">14:59</span></p>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <div class="faq-title">Frequently Asked Questions</div>
+
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Is this really free?</div>
+      <div class="faq-a">Yes. You complete a few sponsored deals at no cost to you, and in return you receive your Ticketmaster shopping reward.</div>
+    </div>
+
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">How long does it take?</div>
+      <div class="faq-a">Most people finish in under 5 minutes. The reward is applied once the required deals are completed.</div>
+    </div>
+
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Can I use this for any concert?</div>
+      <div class="faq-a">Your reward can be used towards any concert, tour, or sporting event available on Ticketmaster.</div>
+    </div>
+
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">Do I need to be a student?</div>
+      <div class="faq-a">No. This reward is available to anyone 18 and older in the US, Canada, UK, and Australia.</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>*Upon completion of purchase & program requirements. Trade names or rights associated with all brands on this site are the property of their respective owners and are not sponsors or affiliated with this promotion.</p>
+  </div>
+
+</div>
+
+<script>
+  // Countdown timer
+  let totalSeconds = 899;
+  const timerEl = document.getElementById('timer');
+  setInterval(() => {
+    if (totalSeconds <= 0) totalSeconds = 899;
+    totalSeconds--;
+    const m = Math.floor(totalSeconds / 60);
+    const s = totalSeconds % 60;
+    timerEl.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+  }, 1000);
+</script>
+</body>
+</html>
